@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>單元十四：皮膚系統疾病｜主席導論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════
+   RESET & BASE
+═══════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  background: #f2efea;
+  color: #1c1a18;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════ */
+:root {
+  /* Brand */
+  --navy:      #1c3461;
+  --navy-dk:   #0d1d3b;
+  --navy-md:   #1e3a6e;
+
+  /* Accent — soft red */
+  --red:       #b83b44;
+  --red-lt:    #fdf2f2;
+  --red-md:    #efc0c3;
+
+  /* Blue highlights */
+  --blue-lt:   #edf2fc;
+  --blue-md:   #bdd0f0;
+
+  /* Warm neutrals */
+  --warm:      #faf8f5;   /* card / surface */
+  --bg:        #f2efea;   /* page bg */
+  --bg-2:      #eceae5;   /* alternate section bg */
+  --border:    #dedad3;
+  --border-dk: #c4bfb8;
+
+  /* Text */
+  --tx:        #1c1a18;
+  --tx-2:      #4a4740;
+  --tx-3:      #857e76;
+
+  /* Utility */
+  --r:         10px;
+  --r-lg:      14px;
+  --sh-sm:     0 1px 4px rgba(0,0,0,.06);
+  --sh:        0 2px 12px rgba(0,0,0,.08);
+  --sh-md:     0 4px 20px rgba(0,0,0,.10);
+  --sh-lg:     0 8px 32px rgba(0,0,0,.12);
+  --ease:      cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ═══════════════════════════════
+   ANIMATION  (minimal)
+═══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ═══════════════════════════════
+   LAYOUT HELPER
+═══════════════════════════════ */
+.container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; height: 56px;
+  background: var(--navy-dk);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 2px 16px rgba(0,0,0,.24);
+}
+.nav-brand {
+  font-size: .875rem; font-weight: 600;
+  color: rgba(255,255,255,.90); letter-spacing: .02em;
+}
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a {
+  font-size: .775rem; font-weight: 400;
+  color: rgba(255,255,255,.52); text-decoration: none;
+  padding: 6px 12px; border-radius: 6px;
+  transition: color .2s, background .2s;
+}
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.09); }
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+#hero {
+  background: linear-gradient(148deg, var(--navy-dk) 0%, var(--navy) 44%, #1f4e9e 100%);
+  padding: 114px 0 76px;
+  color: #fff;
+}
+.hero-eye {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .67rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.44); margin-bottom: 1.3rem;
+}
+.hero-eye::before {
+  content: ''; flex-shrink: 0;
+  width: 24px; height: 2px; background: #7cb4e8;
+}
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -.01em; margin-bottom: .45rem;
+}
+.hero-sub {
+  font-size: 1rem; font-weight: 300;
+  color: rgba(255,255,255,.58); margin-bottom: 2.75rem;
+}
+
+/* patient card */
+.pat-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-lg);
+  padding: 1.8rem 2.1rem;
+  backdrop-filter: blur(12px);
+}
+.pat-lbl {
+  font-size: .61rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.33);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 1.4rem;
+}
+.pat-lbl::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.11); }
+.pat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.1rem 1.6rem;
+}
+.f-lbl { font-size: .61rem; color: rgba(255,255,255,.36); text-transform: uppercase; letter-spacing: .1em; }
+.f-val { font-size: .9rem;  font-weight: 500; color: rgba(255,255,255,.93); line-height: 1.45; margin-top: 3px; }
+
+/* ═══════════════════════════════
+   SECTION HEADER  (shared)
+═══════════════════════════════ */
+.sec-hd { text-align: center; margin-bottom: 3rem; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: .64rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  padding: 4px 15px; border-radius: 20px; margin-bottom: .8rem;
+  /* red scheme by default */
+  color: var(--red); background: var(--red-lt); border: 1px solid var(--red-md);
+}
+.eyebrow.on-dark {
+  color: #8bbde0; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12);
+}
+
+.s-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  font-weight: 700; color: var(--navy); margin-bottom: .5rem;
+}
+.s-title.light { color: #fff; }
+.s-desc  { font-size: .875rem; color: var(--tx-3); }
+.s-desc.light  { color: rgba(255,255,255,.46); }
+
+/* ═══════════════════════════════
+   TIMELINE SECTION
+═══════════════════════════════ */
+#tl-section { background: var(--warm); padding: 82px 0 100px; }
+
+/* controls */
+.tl-ctrl {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.prog-wrap {
+  flex: 1; max-width: 260px; height: 4px;
+  background: var(--border); border-radius: 4px; overflow: hidden;
+}
+.prog-bar {
+  height: 100%; width: 0%;
+  background: var(--navy); border-radius: 4px;
+  transition: width .4s var(--ease);
+}
+.step-ctr {
+  font-size: .78rem; font-weight: 500; color: var(--tx-3);
+  min-width: 48px; text-align: center;
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.kb-hint {
+  text-align: center; font-size: .68rem;
+  color: var(--tx-3); margin-bottom: 2.6rem;
+}
+.kb-hint kbd {
+  font-family: monospace; font-size: .68rem;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-bottom-width: 2px; border-radius: 4px;
+  padding: 1px 6px; color: var(--tx-2);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 10px 22px;
+  border-radius: 8px; border: none; cursor: pointer;
+  font-family: inherit; font-size: .875rem; font-weight: 500;
+  transition: background .22s var(--ease), box-shadow .22s var(--ease),
+              border-color .22s, color .22s;
+  white-space: nowrap;
+}
+.btn-p {
+  background: var(--navy); color: #fff;
+  box-shadow: 0 2px 8px rgba(28,52,97,.26);
+}
+.btn-p:hover   { background: #162a52; box-shadow: 0 4px 14px rgba(28,52,97,.36); }
+.btn-p:disabled { opacity: .34; cursor: not-allowed; box-shadow: none; }
+.btn-g {
+  background: var(--warm); color: var(--tx-2);
+  border: 1px solid var(--border);
+}
+.btn-g:hover { border-color: var(--border-dk); color: var(--tx); }
+
+/* ── timeline spine ── */
+.timeline { position: relative; padding: 8px 0; }
+.timeline::before {
+  content: ''; position: absolute;
+  left: 27px; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border) 6%,
+    var(--border) 94%,
+    transparent 100%
+  );
+}
+
+/* ── node base ── */
+.tl-node {
+  position: relative; padding-left: 74px; margin-bottom: 18px;
+  opacity: .13; pointer-events: none;
+  transition: opacity .4s var(--ease);
+}
+.tl-node.revealed { opacity: 1; pointer-events: auto; }
+.tl-node.entering { animation: fadeUp .36s var(--ease) both; }
+
+/* ── dot ── */
+.tl-dot {
+  position: absolute; left: 15px; top: 17px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--border-dk); border: 3px solid var(--warm);
+  box-shadow: 0 0 0 1px var(--border-dk);
+  z-index: 2; display: flex; align-items: center; justify-content: center;
+  transition: background .3s, box-shadow .3s;
+}
+/* revealed → navy dot */
+.tl-node.revealed .tl-dot {
+  background: var(--navy);
+  box-shadow: 0 0 0 3px var(--warm), 0 0 0 5px rgba(28,52,97,.22);
+}
+/* active (latest step) → red dot */
+.tl-node.active .tl-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--warm), 0 0 0 5px rgba(184,59,68,.22);
+}
+.dot-pip {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #fff; opacity: 0; transition: opacity .28s;
+}
+.tl-node.revealed .dot-pip { opacity: 1; }
+
+/* ── card ── */
+.ev-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: var(--r);
+  overflow: hidden; cursor: pointer;
+  transition: border-color .24s, box-shadow .24s;
+}
+.ev-card:hover { box-shadow: var(--sh-md); border-color: var(--border-dk); }
+
+/* active card: red left stripe */
+.tl-node.active .ev-card {
+  border-color: var(--border);
+  border-left-color: var(--red);
+  box-shadow: var(--sh-md);
+}
+.tl-node.active.expanded .ev-card { box-shadow: var(--sh-lg); }
+
+/* ── card header ── */
+.card-hd {
+  padding: 15px 18px;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 12px;
+}
+.tl-node.expanded .card-hd { background: rgba(28,52,97,.025); }
+.hd-left { flex: 1; min-width: 0; }
+
+.ev-stage {
+  font-size: .61rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--tx-3); margin-bottom: 4px;
+  transition: color .24s;
+}
+.tl-node.active .ev-stage { color: var(--red); }
+
+.ev-title {
+  font-size: 1rem; font-weight: 600;
+  color: var(--navy); line-height: 1.35;
+}
+
+/* ── Q chip ── */
+.q-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  background: var(--red-lt); border: 1px solid var(--red-md);
+  border-radius: 20px; padding: 5px 12px 5px 6px;
+}
+.q-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  font-size: .69rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.q-txt { font-size: .72rem; font-weight: 500; color: var(--red); white-space: nowrap; }
+
+/* milestone chip */
+.m-chip {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: .7rem; color: var(--tx-3);
+}
+
+.chevron {
+  color: var(--tx-3); font-size: .68rem; flex-shrink: 0;
+  transition: transform .26s var(--ease); user-select: none;
+}
+.tl-node.expanded .chevron { transform: rotate(180deg); }
+
+/* ── detail panel ── */
+.ev-detail {
+  padding: 0 18px; max-height: 0; overflow: hidden;
+  transition: max-height .42s var(--ease), padding .26s;
+}
+.tl-node.expanded .ev-detail { max-height: 900px; padding: 0 18px 18px; }
+
+.detail-in {
+  border-top: 1px solid var(--border); padding-top: 14px;
+  font-size: .9rem; color: var(--tx-2); line-height: 1.85;
+}
+.detail-in strong { color: var(--tx); font-weight: 600; }
+
+/* ── figure frame ── */
+.fig-wrap {
+  margin-top: 16px;
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-sm);
+}
+.fig-wrap img {
+  width: 100%; max-height: 280px;
+  object-fit: contain; background: #f8f7f4;
+  display: block;
+  opacity: 0; transition: opacity .5s ease;
+}
+.fig-wrap img.img-vis { opacity: 1; }
+.fig-cap {
+  padding: 9px 14px;
+  font-size: .7rem; font-style: italic;
+  color: var(--tx-3); letter-spacing: .01em;
+  background: #f8f7f4; border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+/* ═══════════════════════════════
+   QUESTION NODES
+═══════════════════════════════ */
+
+/* dot: red instead of navy for Q nodes */
+.q-node.revealed .tl-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--warm), 0 0 0 5px rgba(184,59,68,.22);
+}
+.q-node.active .tl-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--warm), 0 0 0 6px rgba(184,59,68,.28);
+}
+
+/* card: warm red tint + permanent left stripe */
+.q-card {
+  background: var(--red-lt);
+  border-color: var(--red-md);
+  border-left-color: var(--red);
+}
+.q-card:hover {
+  border-color: var(--red-md);
+  border-left-color: var(--red);
+  box-shadow: var(--sh-md);
+}
+.q-node .ev-stage { color: var(--red); }
+.q-node.expanded .card-hd { background: rgba(184,59,68,.03); }
+.q-node.active .q-card   { border-color: var(--red-md); border-left-color: var(--red); box-shadow: var(--sh-lg); }
+
+/* question text inside detail */
+.q-text {
+  font-size: .95rem; color: var(--tx); line-height: 1.85;
+  font-weight: 400;
+}
+
+/* presenter badge (replaces q-chip in Q nodes) */
+.pres-badge {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  background: var(--red); color: #fff;
+  border-radius: 20px; padding: 5px 16px;
+  font-size: .8rem; font-weight: 500; letter-spacing: .01em;
+}
+
+/* ═══════════════════════════════
+   PRESENTERS
+═══════════════════════════════ */
+#pres-section { background: var(--bg-2); padding: 82px 0; }
+
+.pres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(154px, 1fr));
+  gap: 14px;
+}
+.pres-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 18px 22px;
+  text-align: center; position: relative; overflow: hidden;
+  transition: box-shadow .22s var(--ease), transform .22s var(--ease);
+}
+.pres-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--red);
+}
+.pres-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+.pc-q     { font-size: .62rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+.pc-topic { font-size: .82rem; color: var(--tx-2); line-height: 1.55; min-height: 46px; margin-bottom: 14px; }
+.pc-rule  { height: 1px; background: var(--border); margin-bottom: 14px; }
+.pc-name  { font-size: 1.08rem; font-weight: 600; color: var(--navy); }
+
+/* ═══════════════════════════════
+   SUMMARY
+═══════════════════════════════ */
+#sum-section { background: var(--navy); padding: 82px 0; }
+
+.obj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
+  gap: 12px; margin-top: 2.2rem;
+}
+.obj-item {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.1);
+  border-left: 3px solid rgba(255,255,255,.18);
+  border-radius: var(--r); padding: 20px 20px;
+  transition: background .22s;
+}
+.obj-item:hover { background: rgba(255,255,255,.09); }
+.obj-n { font-size: .61rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #7cb4e8; margin-bottom: 6px; }
+.obj-t { font-size: .9rem; color: rgba(255,255,255,.76); line-height: 1.65; }
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer { background: var(--navy-dk); padding: 26px 2rem; text-align: center; }
+.foot  { font-size: .73rem; color: rgba(255,255,255,.28); line-height: 1.9; }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+
+  #hero { padding: 96px 0 62px; }
+  .pat-card { padding: 1.4rem 1.5rem; }
+  .pat-grid { grid-template-columns: repeat(2, 1fr); gap: .9rem 1.2rem; }
+
+  .tl-ctrl  { gap: 10px; }
+  .prog-wrap { max-width: none; flex-basis: 100%; order: 4; }
+
+  .pres-grid { grid-template-columns: repeat(2, 1fr); }
+  .obj-grid  { grid-template-columns: 1fr; }
+
+  .q-txt     { display: none; }
+
+  #tl-section,
+  #pres-section,
+  #sum-section { padding: 64px 0; }
+}
+@media (max-width: 400px) {
+  .pres-grid { grid-template-columns: 1fr; }
+  .pat-grid  { grid-template-columns: 1fr 1fr; }
+  .container { padding: 0 1.25rem; }
+}
+
+/* ═══════════════════════════════
+   PROJECTOR OVERRIDE
+   (wide viewport, likely zoomed)
+═══════════════════════════════ */
+@media (min-width: 1400px) {
+  body      { font-size: 17px; }
+  .ev-title { font-size: 1.05rem; }
+  .detail-in { font-size: .95rem; }
+  .pat-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     NAV
+══════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-brand">單元十四：皮膚系統疾病</div>
+  <ul class="nav-links">
+    <li><a href="#hero">概覽</a></li>
+    <li><a href="#tl-section">病程時間軸</a></li>
+    <li><a href="#pres-section">討論接棒</a></li>
+    <li><a href="#sum-section">學習目標</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════
+     HERO
+══════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eye">病理藥理小組討論・單元十四</div>
+    <div class="hero-title">皮膚系統疾病</div>
+    <div class="hero-sub">一位老年女性從慢性濕疹到類天疱瘡的病程</div>
+    <div class="pat-card">
+      <div class="pat-lbl">主角介紹</div>
+      <div class="pat-grid">
+        <div><div class="f-lbl">病患</div><div class="f-val">殷太太</div></div>
+        <div><div class="f-lbl">年齡性別</div><div class="f-val">78 歲・女性</div></div>
+        <div><div class="f-lbl">慢性疾病</div><div class="f-val">輕微糖尿病、血壓偏高</div></div>
+        <div><div class="f-lbl">長期用藥</div><div class="f-val">Metformin + Linagliptin（DPP-4i）</div></div>
+        <div><div class="f-lbl">過去病史</div><div class="f-val">過敏性鼻炎（已緩解）</div></div>
+        <div><div class="f-lbl">主訴</div><div class="f-val">慢性反覆皮膚紅癢</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     TIMELINE
+══════════════════════════════ -->
+<section id="tl-section">
+  <div class="container">
+
+    <div class="sec-hd">
+      <div class="eyebrow">主要內容</div>
+      <div class="s-title">病程時間軸</div>
+      <div class="s-desc">點擊節點展開詳情・每個節點對應討論題目同步顯示</div>
+    </div>
+
+    <div class="tl-ctrl">
+      <button class="btn btn-g" onclick="resetTL()">重置</button>
+      <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+      <span class="step-ctr" id="ctr">0 / 13</span>
+      <button class="btn btn-p" id="nBtn" onclick="nextStep()">下一步 →</button>
+    </div>
+    <div class="kb-hint"><kbd>Space</kbd> 或 <kbd>→</kbd> 前進</div>
+
+    <div class="timeline">
+
+      <!-- ① 慢性搔癢 -->
+      <div class="tl-node" data-step="1">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">背景</div>
+              <div class="ev-title">慢性反覆皮膚搔癢</div>
+            </div>
+            <div class="q-chip"><div class="q-num">1</div><div class="q-txt">外用類固醇副作用</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              殷太太長期有皮膚紅癢困擾，症狀反覆出現。多半擦<strong>外用類固醇藥膏</strong>可緩解，尚在可控範圍。此時已長期服用 <strong>Linagliptin（DPP-4 抑制劑）</strong>治療糖尿病——此用藥在病程後期具有重要意義。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② COVID 惡化 -->
+      <div class="tl-node" data-step="2">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">轉折點・約兩年前</div>
+              <div class="ev-title">確診 COVID-19 → 症狀急遽惡化</div>
+            </div>
+            <div class="q-chip"><div class="q-num">1</div><div class="q-txt">外用類固醇副作用</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              確診 COVID-19 後，皮膚紅癢明顯加重。自行嘗試多種藥膏，輾轉就診多間診所，吃藥、打針、擦藥皆嘗試，但<strong>症狀難以持續緩解</strong>，病況無法穩定控制。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q1 陳奕丞 -->
+      <div class="tl-node q-node" data-step="3">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card q-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">討論題目・問題一</div>
+              <div class="ev-title">外用類固醇藥膏的副作用與使用原則</div>
+            </div>
+            <div class="pres-badge">陳奕丞</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              <p class="q-text">外用類固醇藥膏為最常使用的濕疹外用藥，但不當使用會產生許多的副作用，請問外用類固醇藥膏的<strong>副作用有哪些</strong>？如何使用此類藥膏可<strong>減少其副作用</strong>？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ AD 確診 + figure1 -->
+      <div class="tl-node" data-step="4">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">教學醫院確診</div>
+              <div class="ev-title">診斷異位性皮膚炎 + 皮膚變薄副作用</div>
+            </div>
+            <div class="q-chip"><div class="q-num">2</div><div class="q-txt">非類固醇外用藥膏</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              前往教學醫院確診為<strong>異位性皮膚炎（Atopic Dermatitis）</strong>。因長期大量使用外用類固醇，已出現<strong>皮膚變薄</strong>副作用，建議改用不含類固醇的外用藥膏。
+              <div class="fig-wrap">
+                <img src="figure1.png" alt="圖一：皮膚丘疹及紅腫斑塊" loading="lazy">
+                <div class="fig-cap">圖一：皮膚上有廣泛分布之丘疹及紅腫的斑塊，並有許多搔抓的痕跡</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 楊諺昕 -->
+      <div class="tl-node q-node" data-step="5">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card q-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">討論題目・問題二</div>
+              <div class="ev-title">不含類固醇的外用藥膏選項</div>
+            </div>
+            <div class="pres-badge">楊諺昕</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              <p class="q-text">因為殷太太已經產生了副作用，醫師建議她使用不含類固醇的藥膏，請問目前有哪些可<strong>治療異位性皮膚炎且不含類固醇的外用藥膏</strong>？這些藥膏使用上又有什麼<strong>需要注意的事項</strong>？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 血液檢查 + SDM -->
+      <div class="tl-node" data-step="6">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">治療升階</div>
+              <div class="ev-title">血液檢查異常 → 啟動全身性治療（SDM）</div>
+            </div>
+            <div class="q-chip"><div class="q-num">3</div><div class="q-txt">AD 全身性治療</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              外用治療效果有限，症狀逐漸加重。抽血：<strong>Eos 10.2%↑、IgE 684 U/mL↑</strong>，伴輕度貧血及腎功能下降（Cre 1.5，eGFR 53.2）。依 <strong>SDM</strong> 精神與殷太太共同討論全身性治療選項。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 江其叡 -->
+      <div class="tl-node q-node" data-step="7">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card q-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">討論題目・問題三</div>
+              <div class="ev-title">異位性皮膚炎的全身性治療選項與 SDM</div>
+            </div>
+            <div class="pres-badge">江其叡</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              <p class="q-text">請問目前<strong>異位性皮膚炎的全身性治療選項有哪些</strong>？如何針對殷太太的身體狀況，依照 <strong>Shared Decision Making（SDM）</strong>的精神，提供相關的治療建議？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑤ 穩定里程碑 -->
+      <div class="tl-node" data-step="8">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">約半年後</div>
+              <div class="ev-title">全身性治療後病況穩定，定期追蹤</div>
+            </div>
+            <div class="m-chip">里程碑</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              歷經半年全身性治療，異位性皮膚炎得到良好控制，生活品質恢復。定期回診追蹤期間狀況十分穩定。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑥ 水泡復發 + figure2 -->
+      <div class="tl-node" data-step="9">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">服用保健食品三個月後</div>
+              <div class="ev-title">症狀復發 + 全身性水泡出現</div>
+            </div>
+            <div class="q-chip"><div class="q-num">4</div><div class="q-txt">類天疱瘡成因與治療</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              在親友推薦下服用保健食品三個月後，皮膚紅癢再度出現，且<strong>四肢與軀幹出現為數不少的水泡</strong>，情況明顯有別於過去的異位性皮膚炎發作。
+              <div class="fig-wrap">
+                <img src="figure2.png" alt="圖二：足踝處水泡" loading="lazy">
+                <div class="fig-cap">圖二：除紅腫斑塊之外，可見明顯之水泡位於足踝處</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑦ BP 確診 + figure3 -->
+      <div class="tl-node" data-step="10">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">醫學中心診斷</div>
+              <div class="ev-title">皮膚切片確診：類天疱瘡（Bullous Pemphigoid）</div>
+            </div>
+            <div class="q-chip"><div class="q-num">4</div><div class="q-txt">BP 危險因子與治療</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              切片：<strong>Subepidermal blisters</strong>，大量中性球及嗜酸性球浸潤。DIF：<strong>基底細胞膜帶線狀 IgG 及 C3 沉積</strong>。血清 IgG anti-BMZ <strong>1:160 陽性</strong>。確診<strong>類天疱瘡（Bullous Pemphigoid）</strong>。
+              <div class="fig-wrap">
+                <img src="figure3.png" alt="圖三：DIF 染色結果" loading="lazy">
+                <div class="fig-cap">圖三：DIF 於基底細胞膜處可見線狀 IgG（左）及 C3（右）沉積</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 高晟崴 -->
+      <div class="tl-node q-node" data-step="11">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card q-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">討論題目・問題四</div>
+              <div class="ev-title">類天疱瘡的成因與治療方式</div>
+            </div>
+            <div class="pres-badge">高晟崴</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              <p class="q-text">在跟殷太太解釋病情時，殷太太對於為什麼會得到<strong>類天疱瘡</strong>這樣的疾病感到不能理解，想知道是不是吃了用了太多的藥物造成這樣的問題？也想了解有哪些<strong>治療方式</strong>？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ⑧ Rituximab 討論 -->
+      <div class="tl-node" data-step="12">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">治療決策討論</div>
+              <div class="ev-title">殷太太詢問 Rituximab 療效與風險</div>
+            </div>
+            <div class="q-chip"><div class="q-num">5</div><div class="q-txt">Rituximab in BP</div></div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              在了解類天疱瘡可能的治療選項後，殷太太對生物製劑 <strong>Rituximab</strong> 表達興趣，希望進一步了解其在類天疱瘡中的臨床療效，以及需注意的副作用與風險。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 高晟崴 -->
+      <div class="tl-node q-node" data-step="13">
+        <div class="tl-dot"><div class="dot-pip"></div></div>
+        <div class="ev-card q-card" onclick="toggleExp(this)">
+          <div class="card-hd">
+            <div class="hd-left">
+              <div class="ev-stage">討論題目・問題五</div>
+              <div class="ev-title">Rituximab 在類天疱瘡的療效與風險</div>
+            </div>
+            <div class="pres-badge">高晟崴</div>
+            <span class="chevron">▼</span>
+          </div>
+          <div class="ev-detail">
+            <div class="detail-in">
+              <p class="q-text">殷太太在了解了可能的治療選項後，對於生物製劑 <strong>Rituximab</strong> 的治療有興趣，請試著跟殷太太進一步說明 Rituximab 在類天疱瘡的<strong>療效</strong>、及需要注意的<strong>風險</strong>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.timeline -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     PRESENTERS
+══════════════════════════════ -->
+<section id="pres-section">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="eyebrow">討論接棒</div>
+      <div class="s-title">交給各位報告者</div>
+      <div class="s-desc">以下各組同學將依序深入探討各個問題</div>
+    </div>
+    <div class="pres-grid">
+      <div class="pres-card">
+        <div class="pc-q">問題一</div>
+        <div class="pc-topic">外用類固醇副作用<br>與使用原則</div>
+        <div class="pc-rule"></div>
+        <div class="pc-name">陳奕丞</div>
+      </div>
+      <div class="pres-card">
+        <div class="pc-q">問題二</div>
+        <div class="pc-topic">非類固醇<br>外用藥膏選項</div>
+        <div class="pc-rule"></div>
+        <div class="pc-name">楊諺昕</div>
+      </div>
+      <div class="pres-card">
+        <div class="pc-q">問題三</div>
+        <div class="pc-topic">AD 全身性治療<br>選項與 SDM</div>
+        <div class="pc-rule"></div>
+        <div class="pc-name">江其叡</div>
+      </div>
+      <div class="pres-card">
+        <div class="pc-q">問題四</div>
+        <div class="pc-topic">類天疱瘡成因<br>與治療選擇</div>
+        <div class="pc-rule"></div>
+        <div class="pc-name">高晟崴</div>
+      </div>
+      <div class="pres-card">
+        <div class="pc-q">問題五</div>
+        <div class="pc-topic">Rituximab 療效<br>與風險評估</div>
+        <div class="pc-rule"></div>
+        <div class="pc-name">高晟崴</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SUMMARY
+══════════════════════════════ -->
+<section id="sum-section">
+  <div class="container">
+    <div class="sec-hd">
+      <div class="eyebrow on-dark">學習目標</div>
+      <div class="s-title light">今日學習重點</div>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-item">
+        <div class="obj-n">目標一</div>
+        <div class="obj-t">了解外用類固醇藥膏的使用方法及副作用</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-n">目標二</div>
+        <div class="obj-t">認識用於異位性皮膚炎的外用非類固醇藥膏</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-n">目標三</div>
+        <div class="obj-t">熟悉異位性皮膚炎的全身性治療選項</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-n">目標四</div>
+        <div class="obj-t">明白類天疱瘡的可能危險因子、治療選擇及注意事項</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="foot">
+    病理藥理小組討論・單元十四：皮膚系統疾病<br>
+    <span style="opacity:.7">卓雍哲醫師 2024 新編 2026 編修・孟士瑋醫師協助編修・藥理學科魏子堂、吳青錫老師協助審閱</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════
+     SCRIPT
+══════════════════════════════ -->
+<script>
+const TOTAL = 13;
+let cur = 0;
+
+const prog = document.getElementById('prog');
+const ctr  = document.getElementById('ctr');
+const nBtn = document.getElementById('nBtn');
+
+function nodes() { return [...document.querySelectorAll('.tl-node')]; }
+
+function refresh() {
+  prog.style.width = (cur / TOTAL * 100) + '%';
+  ctr.textContent  = cur + ' / ' + TOTAL;
+  nBtn.textContent = cur >= TOTAL ? '全部完成' : '下一步 →';
+  nBtn.disabled    = cur >= TOTAL;
+}
+
+function nextStep() {
+  if (cur >= TOTAL) return;
+  cur++;
+
+  /* clear previous active */
+  nodes().forEach(n => n.classList.remove('active'));
+
+  /* reveal all up to current */
+  nodes().forEach(n => {
+    if (parseInt(n.dataset.step) <= cur) n.classList.add('revealed');
+  });
+
+  /* activate current node */
+  const node = document.querySelector(`.tl-node[data-step="${cur}"]`);
+  if (node) {
+    node.classList.add('active', 'expanded', 'entering');
+    node.addEventListener('animationend', () => node.classList.remove('entering'), { once: true });
+    setTimeout(() => node.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+    revealImgs(node);
+  }
+
+  refresh();
+}
+
+function toggleExp(card) {
+  const node = card.closest('.tl-node');
+  if (!node.classList.contains('revealed')) return;
+  const opening = !node.classList.contains('expanded');
+  node.classList.toggle('expanded');
+  if (opening) revealImgs(node);
+}
+
+function revealImgs(scope) {
+  (scope || document).querySelectorAll('.fig-wrap img').forEach(img => {
+    if (img.classList.contains('img-vis')) return;
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add('img-vis');
+    } else {
+      img.addEventListener('load', () =>
+        requestAnimationFrame(() => img.classList.add('img-vis')),
+      { once: true });
+    }
+  });
+}
+
+function resetTL() {
+  cur = 0;
+  nodes().forEach(n => n.classList.remove('revealed', 'expanded', 'active', 'entering'));
+  refresh();
+  document.getElementById('tl-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* keyboard navigation */
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextStep(); }
+});
+
+/* init */
+refresh();
+revealImgs(); /* handle cached images */
+</script>
+</body>
+</html>
